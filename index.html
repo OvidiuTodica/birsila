@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BÎRSILĂ-Barber · Frizerie în Timișoara</title>
+  <meta name="description" content="BÎRSILĂ-Barber — frizerie premium în Timișoara, Piața Petru Rareș 3. Tund cu pasiune. Tuns bărbați de la 60 lei. Programări telefonic sau WhatsApp." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BÎRSILĂ-Barber · Frizerie în Timișoara" />
+  <meta property="og:description" content="Tund cu pasiune. Tuns bărbați de la 60 lei. Programări telefonic / WhatsApp." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap&subset=latin,latin-ext" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    "#0E0E0F",
+            surface:"#17171A",
+            surface2:"#1F1F23",
+            line:   "#2B2B30",
+            gold:   "#C9A24B",
+            goldhi: "#E7C878",
+            paper:  "#F5F5F2",
+            muted:  "#9A9A94",
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            body:    ['Manrope', 'sans-serif'],
+            mono:    ['"Space Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body { background:#0E0E0F; }
+    body { font-family:'Manrope', sans-serif; -webkit-font-smoothing:antialiased; }
+
+    /* ---- Signature: barber-pole diagonal stripe ---- */
+    .pole {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #C9A24B 0, #C9A24B 6px,
+        transparent 6px, transparent 12px,
+        #F5F5F2 12px, #F5F5F2 14px,
+        transparent 14px, transparent 20px
+      );
+    }
+    .pole-fade {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    }
+
+    /* Gold hairline under section eyebrows */
+    .rule::after {
+      content:""; display:block; width:44px; height:2px; margin-top:14px;
+      background:linear-gradient(90deg,#E7C878,#C9A24B);
+    }
+
+    /* Horizontal scroll snap carousels */
+    .snap-x-scroll {
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .snap-x-scroll::-webkit-scrollbar { display:none; }
+    .snap-item { scroll-snap-align:center; }
+
+    /* Image fallback block (if Unsplash fails, stays on-brand) */
+    .imgwrap {
+      background:
+        radial-gradient(120% 120% at 20% 0%, #23231f 0%, #131316 55%);
+      position:relative;
+    }
+    .imgwrap::before {
+      content:"✂"; position:absolute; inset:0; display:flex;
+      align-items:center; justify-content:center;
+      font-size:2.4rem; color:#3a3a34; z-index:0;
+    }
+    .imgwrap img { position:relative; z-index:1; }
+
+    /* Scroll reveal */
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity:1; transform:none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      .reveal { opacity:1 !important; transform:none !important; transition:none; }
+      .pole-spin { animation:none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-ink text-paper font-body antialiased selection:bg-gold selection:text-ink">
+
+  <!-- ============ NAV ============ -->
+  <header id="top" class="fixed top-0 inset-x-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur-md">
+    <nav class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display font-700 tracking-[0.18em] text-lg text-paper">
+        BÎRSILĂ<span class="text-gold">.</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-8 font-display text-sm tracking-widest uppercase text-muted">
+        <a href="#despre"   class="hover:text-paper transition">Despre</a>
+        <a href="#servicii" class="hover:text-paper transition">Servicii</a>
+        <a href="#galerie"  class="hover:text-paper transition">Galerie</a>
+        <a href="#recenzii" class="hover:text-paper transition">Recenzii</a>
+        <a href="#contact"  class="hover:text-paper transition">Contact</a>
+        <a href="tel:+40726210966" class="rounded-full bg-gold px-5 py-2 font-700 text-ink hover:bg-goldhi transition">Sună acum</a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button id="menuBtn" aria-label="Deschide meniul" aria-expanded="false"
+              class="md:hidden flex h-12 w-12 -mr-2 items-center justify-center text-paper">
+        <svg id="iconMenu" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="iconClose" class="hidden" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile drawer -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-line bg-ink">
+      <div class="px-5 py-4 flex flex-col font-display uppercase tracking-widest text-lg">
+        <a href="#despre"   class="moblink py-3 border-b border-line/60">Despre</a>
+        <a href="#servicii" class="moblink py-3 border-b border-line/60">Servicii</a>
+        <a href="#galerie"  class="moblink py-3 border-b border-line/60">Galerie</a>
+        <a href="#recenzii" class="moblink py-3 border-b border-line/60">Recenzii</a>
+        <a href="#contact"  class="moblink py-3">Contact</a>
+        <a href="tel:+40726210966" class="moblink mt-4 mb-2 rounded-full bg-gold text-ink text-center py-3 font-700 normal-case tracking-normal">Sună: 0726 210 966</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden pt-16">
+    <!-- ambient gold glow -->
+    <div class="pointer-events-none absolute -top-24 right-[-10%] h-80 w-80 rounded-full bg-gold/10 blur-3xl"></div>
+
+    <div class="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:pt-20">
+      <p class="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-gold">Frizerie · Timișoara</p>
+
+      <!-- Wordmark signature -->
+      <h1 class="mt-5 font-display font-700 leading-[0.86] tracking-tight text-paper
+                 text-[19vw] sm:text-8xl md:text-9xl">
+        BÎRSILĂ
+      </h1>
+
+      <!-- barber-pole signature stripe -->
+      <div class="mt-4 flex items-center gap-4">
+        <div class="pole pole-fade pole-spin h-3 flex-1 rounded-full opacity-90"></div>
+        <span class="font-mono text-xs tracking-widest text-muted whitespace-nowrap">EST. TIMIȘOARA</span>
+      </div>
+
+      <p class="mt-7 max-w-md text-lg sm:text-xl text-paper/90">
+        <span class="font-display font-600 tracking-wide">„Tund cu pasiune.”</span><br/>
+        Tunsori pentru bărbați, atenție la fiecare detaliu și o atmosferă în care te simți bine de cum intri pe ușă.
+      </p>
+
+      <!-- rating -->
+      <div class="mt-6 inline-flex items-center gap-3 rounded-full border border-line bg-surface px-4 py-2">
+        <span class="text-gold text-lg leading-none">★★★★★</span>
+        <span class="font-mono text-sm text-paper/90">5,0</span>
+        <span class="h-4 w-px bg-line"></span>
+        <span class="text-sm text-muted">recenzii pe Google</span>
+      </div>
+
+      <!-- CTAs -->
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="tel:+40726210966"
+           class="flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-4 font-700 text-ink text-lg min-h-[52px] hover:bg-goldhi active:scale-[.99] transition">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+          Rezervă o programare
+        </a>
+        <a href="#servicii"
+           class="flex items-center justify-center rounded-full border border-line bg-surface px-7 py-4 font-600 text-paper text-lg min-h-[52px] hover:border-gold/60 transition">
+          Vezi serviciile
+        </a>
+      </div>
+
+      <p class="mt-4 font-mono text-xs text-muted">Programări telefonic / WhatsApp · Deschis acum, închide la 18:00</p>
+    </div>
+  </section>
+
+  <!-- ============ DESPRE ============ -->
+  <section id="despre" class="scroll-mt-20 border-t border-line/60 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="rule reveal font-display uppercase tracking-[0.25em] text-sm text-gold">Despre</p>
+      <div class="mt-8 grid md:grid-cols-2 md:gap-14 gap-8 items-start">
+        <h2 class="reveal font-display font-600 leading-tight text-3xl sm:text-4xl">
+          Un scaun, un frizer,<br class="hidden sm:block"/> și un tuns făcut ca la carte.
+        </h2>
+        <div class="reveal space-y-4 text-paper/85 text-lg">
+          <p>La BÎRSILĂ-Barber nu ești „următorul client”. Cătălin lucrează cu răbdare și cu ochi pentru detaliu, ca fiecare tuns să ți se potrivească — nu doar azi, ci și peste trei săptămâni.</p>
+          <p>Rezultatul? Sute de recenzii de 5 stele și clienți care se întorc pentru că le place cum arată și cum se simt când pleacă.</p>
+          <p class="font-mono text-sm text-muted">Ne găsești și pe TikTok — caută <span class="text-paper">„BÎRSILĂ”</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICII / PREȚURI ============ -->
+  <section id="servicii" class="scroll-mt-20 bg-surface/40 border-y border-line/60 py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl px-5">
+      <p class="rule reveal font-display uppercase tracking-[0.25em] text-sm text-gold">Servicii & Prețuri</p>
+      <h2 class="reveal mt-6 font-display font-600 text-3xl sm:text-4xl">Alege serviciul</h2>
+
+      <ul class="mt-9 divide-y divide-line/70">
+        <li class="reveal flex items-baseline gap-4 py-5">
+          <div class="flex-1">
+            <h3 class="font-display font-600 text-xl tracking-wide">Tuns bărbați</h3>
+            <p class="mt-1 text-muted">Consultație, tuns și styling final.</p>
+          </div>
+          <span class="font-mono text-gold text-lg whitespace-nowrap">de la 60 lei</span>
+        </li>
+        <li class="reveal flex items-baseline gap-4 py-5">
+          <div class="flex-1">
+            <h3 class="font-display font-600 text-xl tracking-wide">Tuns + barbă</h3>
+            <p class="mt-1 text-muted">Tuns complet și conturarea bărbii.</p>
+          </div>
+          <span class="font-mono text-muted text-sm whitespace-nowrap">la programare</span>
+        </li>
+        <li class="reveal flex items-baseline gap-4 py-5">
+          <div class="flex-1">
+            <h3 class="font-display font-600 text-xl tracking-wide">Aranjat barbă</h3>
+            <p class="mt-1 text-muted">Contur, scurtare și îngrijire.</p>
+          </div>
+          <span class="font-mono text-muted text-sm whitespace-nowrap">la programare</span>
+        </li>
+        <li class="reveal flex items-baseline gap-4 py-5">
+          <div class="flex-1">
+            <h3 class="font-display font-600 text-xl tracking-wide">Tuns copii</h3>
+            <p class="mt-1 text-muted">Răbdare și grijă pentru cei mici.</p>
+          </div>
+          <span class="font-mono text-muted text-sm whitespace-nowrap">la programare</span>
+        </li>
+      </ul>
+
+      <p class="reveal mt-6 font-mono text-xs text-muted">
+        * Prețul final se confirmă telefonic sau pe WhatsApp, în funcție de serviciu.
+      </p>
+
+      <a href="https://wa.me/40726210966" target="_blank" rel="noopener"
+         class="reveal mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-4 font-700 text-ink min-h-[52px] hover:bg-goldhi transition">
+        Cere o programare pe WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ GALERIE ============ -->
+  <section id="galerie" class="scroll-mt-20 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="rule reveal font-display uppercase tracking-[0.25em] text-sm text-gold">Galerie</p>
+      <div class="reveal mt-6 flex items-end justify-between gap-4">
+        <h2 class="font-display font-600 text-3xl sm:text-4xl">Din salon</h2>
+        <span class="hidden sm:block font-mono text-xs text-muted">glisează →</span>
+      </div>
+    </div>
+
+    <!-- swipe carousel -->
+    <div class="snap-x-scroll mt-8 flex gap-4 overflow-x-auto px-5 pb-2">
+      <!-- each card: 78vw on mobile, fixed on desktop -->
+      <figure class="snap-item imgwrap shrink-0 w-[78vw] sm:w-72 aspect-[3/4] overflow-hidden rounded-2xl border border-line">
+        <img loading="lazy" alt="Tuns clasic la BÎRSILĂ-Barber" class="h-full w-full object-cover"
+             src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80"
+             onerror="this.style.display='none'">
+      </figure>
+      <figure class="snap-item imgwrap shrink-0 w-[78vw] sm:w-72 aspect-[3/4] overflow-hidden rounded-2xl border border-line">
+        <img loading="lazy" alt="Conturarea bărbii" class="h-full w-full object-cover"
+             src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80"
+             onerror="this.style.display='none'">
+      </figure>
+      <figure class="snap-item imgwrap shrink-0 w-[78vw] sm:w-72 aspect-[3/4] overflow-hidden rounded-2xl border border-line">
+        <img loading="lazy" alt="Instrumentele frizerului" class="h-full w-full object-cover"
+             src="https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=700&q=80"
+             onerror="this.style.display='none'">
+      </figure>
+      <figure class="snap-item imgwrap shrink-0 w-[78vw] sm:w-72 aspect-[3/4] overflow-hidden rounded-2xl border border-line">
+        <img loading="lazy" alt="Atmosfera din salon" class="h-full w-full object-cover"
+             src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=80"
+             onerror="this.style.display='none'">
+      </figure>
+      <figure class="snap-item imgwrap shrink-0 w-[78vw] sm:w-72 aspect-[3/4] overflow-hidden rounded-2xl border border-line">
+        <img loading="lazy" alt="Fade curat, finisaj impecabil" class="h-full w-full object-cover"
+             src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80"
+             onerror="this.style.display='none'">
+      </figure>
+    </div>
+    <p class="mx-auto max-w-6xl px-5 mt-3 font-mono text-[11px] text-muted">
+      Imagini demonstrative — se înlocuiesc cu fotografii reale din salon.
+    </p>
+  </section>
+
+  <!-- ============ RECENZII ============ -->
+  <section id="recenzii" class="scroll-mt-20 bg-surface/40 border-y border-line/60 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="rule reveal font-display uppercase tracking-[0.25em] text-sm text-gold">Recenzii</p>
+      <div class="reveal mt-6 flex items-end justify-between gap-4">
+        <h2 class="font-display font-600 text-3xl sm:text-4xl">Ce spun clienții</h2>
+        <span class="font-mono text-sm text-gold whitespace-nowrap">5,0 ★ Google</span>
+      </div>
+    </div>
+
+    <div class="snap-x-scroll mt-8 flex gap-4 overflow-x-auto px-5 pb-2">
+      <!-- Review 1 -->
+      <article class="snap-item shrink-0 w-[85vw] sm:w-96 rounded-2xl border border-line bg-surface p-6">
+        <div class="text-gold">★★★★★</div>
+        <p class="mt-4 text-lg text-paper/90">„Cel mai bun! Servicii de calitate cu o atmosferă extrem de plăcută. Îl recomand pe Cătălin cu tot dragul!” 🫶</p>
+        <footer class="mt-5 flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-gold/15 font-display font-700 text-gold">B</span>
+          <div>
+            <div class="font-600">B.D.</div>
+            <div class="font-mono text-xs text-muted">Recenzie Google · acum o lună</div>
+          </div>
+        </footer>
+      </article>
+      <!-- Review 2 -->
+      <article class="snap-item shrink-0 w-[85vw] sm:w-96 rounded-2xl border border-line bg-surface p-6">
+        <div class="text-gold">★★★★★</div>
+        <p class="mt-4 text-lg text-paper/90">„Cea mai bună frizerie la care am fost să mă tund. Vă recomand!”</p>
+        <footer class="mt-5 flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-gold/15 font-display font-700 text-gold">A</span>
+          <div>
+            <div class="font-600">Andrei Botgros</div>
+            <div class="font-mono text-xs text-muted">Recenzie Google · acum 4 luni</div>
+          </div>
+        </footer>
+      </article>
+      <!-- Review 3 -->
+      <article class="snap-item shrink-0 w-[85vw] sm:w-96 rounded-2xl border border-line bg-surface p-6">
+        <div class="text-gold">★★★★★</div>
+        <p class="mt-4 text-lg text-paper/90">„Servicii excelente, atenție la detalii și o atmosferă foarte plăcută. Mereu plec mulțumit. Recomand cu încredere!”</p>
+        <footer class="mt-5 flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-gold/15 font-display font-700 text-gold">I</span>
+          <div>
+            <div class="font-600">Ionuț Ilie</div>
+            <div class="font-mono text-xs text-muted">Recenzie Google · acum 4 luni</div>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / FOOTER ============ -->
+  <section id="contact" class="scroll-mt-20 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="rule reveal font-display uppercase tracking-[0.25em] text-sm text-gold">Contact</p>
+      <h2 class="reveal mt-6 font-display font-600 text-3xl sm:text-4xl">Treci pe la noi</h2>
+
+      <div class="mt-9 grid md:grid-cols-2 gap-8 items-start">
+        <!-- details -->
+        <div class="reveal space-y-3">
+          <a href="tel:+40726210966" class="flex items-center gap-4 rounded-xl border border-line bg-surface p-4 min-h-[56px] hover:border-gold/60 transition">
+            <span class="grid h-11 w-11 place-items-center rounded-lg bg-gold/15 text-gold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            </span>
+            <span><span class="block font-mono text-xs text-muted">Telefon / WhatsApp</span><span class="text-lg">0726 210 966</span></span>
+          </a>
+
+          <a href="https://maps.google.com/?q=Piața+Petru+Rareș+3+Timișoara" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl border border-line bg-surface p-4 min-h-[56px] hover:border-gold/60 transition">
+            <span class="grid h-11 w-11 place-items-center rounded-lg bg-gold/15 text-gold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5 7 13 7 13s7-8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            </span>
+            <span><span class="block font-mono text-xs text-muted">Adresă</span><span class="text-lg">Piața Petru Rareș 3, Timișoara</span></span>
+          </a>
+
+          <div class="flex items-center gap-4 rounded-xl border border-line bg-surface p-4 min-h-[56px]">
+            <span class="grid h-11 w-11 place-items-center rounded-lg bg-gold/15 text-gold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span><span class="block font-mono text-xs text-muted">Program</span><span class="text-lg">Deschis · închide la 18:00</span></span>
+          </div>
+
+          <div class="flex gap-3 pt-1">
+            <a href="https://www.tiktok.com/@birsila" target="_blank" rel="noopener" class="flex-1 text-center rounded-xl border border-line bg-surface py-3 font-display uppercase tracking-widest text-sm hover:border-gold/60 transition">TikTok</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="flex-1 text-center rounded-xl border border-line bg-surface py-3 font-display uppercase tracking-widest text-sm hover:border-gold/60 transition">Instagram</a>
+          </div>
+        </div>
+
+        <!-- map -->
+        <div class="reveal overflow-hidden rounded-2xl border border-line">
+          <iframe
+            title="Harta către BÎRSILĂ-Barber"
+            src="https://www.google.com/maps?q=Pia%C8%9Ba%20Petru%20Rare%C8%99%203%2C%20300094%20Timi%C8%99oara&output=embed"
+            width="100%" height="320" style="border:0; display:block; filter:grayscale(0.2) contrast(1.05);"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer bar -->
+    <footer class="mx-auto max-w-6xl px-5 mt-14">
+      <div class="pole pole-fade h-2 rounded-full opacity-80"></div>
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 pb-28 md:pb-6 text-center sm:text-left">
+        <span class="font-display font-700 tracking-[0.18em]">BÎRSILĂ<span class="text-gold">.</span>BARBER</span>
+        <span class="font-mono text-xs text-muted">© 2026 · Timișoara · Tund cu pasiune.</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ STICKY MOBILE CTA ============ -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-ink/95 backdrop-blur-md px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+    <div class="flex gap-3">
+      <a href="tel:+40726210966" class="flex flex-1 items-center justify-center gap-2 rounded-full bg-gold py-3.5 font-700 text-ink min-h-[48px] active:scale-[.99] transition">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+        Sună
+      </a>
+      <a href="https://wa.me/40726210966" target="_blank" rel="noopener" class="flex flex-1 items-center justify-center gap-2 rounded-full border border-gold/60 py-3.5 font-700 text-gold min-h-[48px] active:scale-[.99] transition">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20zm4.6-6c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.1-.3.2-.5.1-.7-.3-1.4-.7-2-1.4-.4-.5.4-.5 1.2-1.6.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.6 3 .5 1.4 1.5 2.6 2.9 3.4 1.9 1.1 2.4.9 2.9.9.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- ============ JS ============ -->
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const iMenu = document.getElementById('iconMenu');
+    const iClose = document.getElementById('iconClose');
+    function setMenu(open){
+      menu.classList.toggle('hidden', !open);
+      iMenu.classList.toggle('hidden', open);
+      iClose.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+    document.querySelectorAll('.moblink').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
